@@ -1,14 +1,36 @@
 {
   "metadata": {
-    "lastUpdated": "2026-05-04T00:27:06.045Z",
-    "totalRuns": 2,
+    "lastUpdated": "2026-05-04T05:49:56.262Z",
+    "totalRuns": 3,
     "statsSnapshot": {
-      "lastUploadedSolution": "SHEEP",
-      "attempts": 4,
+      "lastUploadedSolution": "PUFFY",
+      "attempts": 5,
       "solved": true
     }
   },
   "runs": [
+    {
+      "timestamp": "2026-05-04T05:49:56.262Z",
+      "date": "2026-05-04",
+      "solution": "PUFFY",
+      "guesses": [
+        "SALET",
+        "CORIN",
+        "PYGMY",
+        "ADAPA",
+        "PUFFY"
+      ],
+      "feedback": [
+        "BBBBB",
+        "BBBBB",
+        "GBBBG",
+        "BBBYB",
+        "GGGGG"
+      ],
+      "attempts": 5,
+      "solved": true,
+      "source": "bot"
+    },
     {
       "timestamp": "2026-05-04T00:27:06.045Z",
       "date": "2026-05-04",

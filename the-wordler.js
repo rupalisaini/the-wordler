@@ -26,9 +26,8 @@ class WordleSolver {
     try {
       const data = fs.readFileSync(wordsPath, 'utf8');
       const wordData = JSON.parse(data);
-      this.solutions = wordData.solutions || [];
-      this.guesses = wordData.guesses || [];
-      console.log(`Loaded ${this.solutions.length} solution words and ${this.guesses.length} valid guesses`);
+      this.words = wordData.words || [];
+      console.log(`Loaded ${this.words.length} words`);
     } catch (error) {
       console.error('Error loading word list:', error.message);
       process.exit(1);
@@ -177,7 +176,7 @@ class WordleSolver {
     }
 
     // Use the full valid guess list to avoid overly narrow candidate-only choices.
-    let searchSpace = this.guesses.slice();
+    let searchSpace = this.words.slice();
     if (searchSpace.length > 2000) {
       const sampled = [];
       const step = Math.max(1, Math.floor(searchSpace.length / 2000));
@@ -219,9 +218,7 @@ class WordleSolver {
    * Returns: { solution, guesses, feedbacks, attempts }
    */
   async solvePuzzle(solution) {
-    const validSolution = solution && solution.toUpperCase();
-    const useGuessPool = !this.solutions.includes(validSolution) && this.guesses.includes(validSolution);
-    let candidates = useGuessPool ? [...this.guesses] : [...this.solutions];
+    let candidates = [...this.words];
     const guesses = [];
     const feedbacks = [];
     const history = [];
@@ -280,62 +277,13 @@ class WordleSolver {
   }
 
   /**
-   * Solve all puzzles and return statistics
-   */
-  async solveAll() {
-    const results = [];
-    const stats = {
-      total: this.solutions.length,
-      solved: 0,
-      unsolved: 0,
-      attempts: {
-        1: 0,
-        2: 0,
-        3: 0,
-        4: 0,
-        5: 0,
-        6: 0,
-      },
-      averageAttempts: 0,
-      totalAttempts: 0,
-      errors: [],
-    };
-
-    console.log(`Solving ${this.solutions.length} puzzles...`);
-
-    for (let i = 0; i < this.solutions.length; i++) {
-      const solution = this.solutions[i];
-      const result = await this.solvePuzzle(solution);
-      results.push(result);
-
-      if (result.solved) {
-        stats.solved++;
-        stats.attempts[result.attempts]++;
-        stats.totalAttempts += result.attempts;
-      } else {
-        stats.unsolved++;
-        stats.errors.push(result.error || 'Unknown error');
-      }
-
-      // Progress indicator
-      if ((i + 1) % 500 === 0) {
-        console.log(`  Progress: ${i + 1}/${this.solutions.length}`);
-      }
-    }
-
-    stats.averageAttempts = stats.solved > 0 ? (stats.totalAttempts / stats.solved).toFixed(2) : 0;
-
-    return { results, stats };
-  }
-
-  /**
    * Solve a single puzzle and display the result
    */
-  async solveSingle(solution) {
+  async solve(solution) {
     const upperSolution = solution.toUpperCase();
 
-    if (!this.solutions.includes(upperSolution) && !this.guesses.includes(upperSolution)) {
-      console.error(`"${solution}" is not a valid Wordle word`);
+    if (!this.solutions.includes(upperSolution) && !this.words.includes(upperSolution)) {
+      console.error(`"${solution}" is not a valid Wordle word according to our word list :(`);
       return;
     }
 
@@ -371,42 +319,18 @@ async function main() {
 The Wordler - Wordle Bot
 
 Usage:
-  node the-wordler.js --solve WORD [--llm]  Solve a single puzzle
-  node the-wordler.js --all [--llm]        Solve all solutions and show stats
+  node the-wordler.js WORD [--llm]  Solve a single puzzle
   node the-wordler.js --help                Show this help message
 
 Examples:
-  node the-wordler.js --solve ABOUT
-  node the-wordler.js --solve ABOUT --llm
-  node the-wordler.js --all
+  node the-wordler.js ABOUT
+  node the-wordler.js ABOUT --llm
     `);
     return;
   }
 
-  if (args[0] === '--solve' && args[1]) {
-    await solver.solveSingle(args[1]);
-  } else if (args[0] === '--all') {
-    const { results, stats } = await solver.solveAll();
-    console.log(`\n${'='.repeat(50)}`);
-    console.log('STATISTICS');
-    console.log(`${'='.repeat(50)}`);
-    console.log(`Total puzzles: ${stats.total}`);
-    console.log(`Solved: ${stats.solved}`);
-    console.log(`Unsolved: ${stats.unsolved}`);
-    console.log(`Average attempts: ${stats.averageAttempts}`);
-    console.log(`\nDistribution:`);
-    for (let i = 1; i <= 6; i++) {
-      const count = stats.attempts[i];
-      const pct = ((count / stats.solved) * 100).toFixed(1);
-      console.log(`  ${i} attempts: ${count} (${pct}%)`);
-    }
-    console.log(`${'='.repeat(50)}\n`);
-
-    if (process.argv.includes('--save')) {
-      const outputPath = path.join(__dirname, 'solver-results.json');
-      fs.writeFileSync(outputPath, JSON.stringify({ stats, sampleResults: results.slice(0, 10) }, null, 2));
-      console.log(`Partial results saved to ${outputPath}`);
-    }
+  if (args[0]) {
+    await solver.solve(args[0]);
   } else {
     console.log('Unknown command. Use --help for usage information.');
   }

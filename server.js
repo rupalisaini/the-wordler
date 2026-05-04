@@ -95,7 +95,7 @@ async function getDailyWord() {
     }
   } catch (error) {
     console.error('Error fetching daily word:', error.message);
-    return 'RANDO';
+    throw error;
   }
 }
 
