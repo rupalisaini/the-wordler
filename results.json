@@ -1,0 +1,55 @@
+{
+  "metadata": {
+    "lastUpdated": "2026-05-04T00:27:06.045Z",
+    "totalRuns": 2,
+    "statsSnapshot": {
+      "lastUploadedSolution": "SHEEP",
+      "attempts": 4,
+      "solved": true
+    }
+  },
+  "runs": [
+    {
+      "timestamp": "2026-05-04T00:27:06.045Z",
+      "date": "2026-05-04",
+      "solution": "SHEEP",
+      "guesses": [
+        "SALET",
+        "UPRID",
+        "AAHED",
+        "SHEEP"
+      ],
+      "feedback": [
+        "GBBGB",
+        "BYBBB",
+        "BBYGB",
+        "GGGGG"
+      ],
+      "attempts": 4,
+      "solved": true,
+      "source": "bot"
+    },
+    {
+      "timestamp": "2026-05-04T00:04:52.196Z",
+      "date": "2026-05-04",
+      "solution": "PUFFY",
+      "guesses": [
+        "SALET",
+        "CORIN",
+        "PYGMY",
+        "ADAPA",
+        "PUFFY"
+      ],
+      "feedback": [
+        "BBBBB",
+        "BBBBB",
+        "GBBBG",
+        "BBBYB",
+        "GGGGG"
+      ],
+      "attempts": 5,
+      "solved": true,
+      "source": "bot"
+    }
+  ]
+}

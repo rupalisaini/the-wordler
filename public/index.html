@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>The Wordler UI</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <div class="container">
+    <h1>The Wordler</h1>
+    <p>Today's Wordle bot results. Below is the latest saved result.</p>
+
+    <div id="result-view" class="result-view">
+      <button id="run-button" class="run-button">Run bot on today's Wordle</button>
+      <div id="status" class="status"></div>
+      <div id="result-card" class="result-card" hidden>
+        <div class="row"><span class="label">Date</span><span id="run-date"></span></div>
+        <div class="row"><span class="label">Solution</span><span id="run-solution"></span></div>
+        <div class="row"><span class="label">Attempts</span><span id="run-attempts"></span></div>
+        <div class="row"><span class="label">Solved</span><span id="run-solved"></span></div>
+        <div class="row"><span class="label">Guesses</span><pre id="run-guesses"></pre></div>
+        <div class="row"><span class="label">Feedback</span><pre id="run-feedback"></pre></div>
+      </div>
+    </div>
+
+    <div class="help">
+      <p>Run <code>npm run ui</code> locally and open <a href="http://localhost:3000">http://localhost:3000</a>.</p>
+      <p>This page displays the latest recorded bot result for today's Wordle from <code>results.json</code>.</p>
+    </div>
+  </div>
+  <script src="/app.js"></script>
+</body>
+</html>

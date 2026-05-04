@@ -1,0 +1,17 @@
+{
+  "name": "the-wordler",
+  "version": "1.0.0",
+  "description": "A Wordle bot that's crazy good at solving puzzles",
+  "main": "the-wordler.js",
+  "scripts": {
+    "start": "node the-wordler.js",
+    "test": "node the-wordler.js --solve CRANE",
+    "run": "node run.js",
+    "run:commit": "node run.js --commit",
+    "run:push": "node run.js --commit --push",
+    "ui": "node server.js"
+  },
+  "keywords": ["wordle", "bot", "solver"],
+  "author": "",
+  "license": "MIT"
+}
